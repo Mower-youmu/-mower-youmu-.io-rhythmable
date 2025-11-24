@@ -1,0 +1,242 @@
+body {
+    /* 画面中央に配置 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    
+    /* 背景とフォント */
+    background-color: #1a1a1a; /* ダークな背景 */
+    color: #f0f0f0; /* 明るい文字色 */
+    font-family: 'Arial', sans-serif;
+}
+
+#game-container {
+    display: flex;
+    gap: 25px; /* キャンバスとパネルの間隔 */
+}
+
+/* --- キャンバスとレーン --- */
+canvas {
+    border: 3px solid #6c757d; /* 軽い枠線 */
+    background-color: #000000;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2); /* わずかなネオン効果 */
+    
+    /* エディタ表示時に縮小しないように固定 */
+    flex-shrink: 0;
+    width: 400px;
+    height: 600px;
+}
+
+/* --- 設定パネル全体 --- */
+#settings-panel {
+    display: flex;
+    flex-direction: column;
+    width: 250px; /* エディタに合わせて幅を拡大 */
+    padding: 20px 15px;
+    background-color: #2c2c2c;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    gap: 20px;
+    max-height: 95vh; /* 画面からはみ出さないように */
+    overflow-y: auto; /* スクロール可能に */
+}
+
+.panel-section {
+    padding-bottom: 15px;
+    border-bottom: 1px dashed #444;
+}
+
+.panel-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+h3 {
+    margin: 0 0 10px 0;
+    color: #ccc;
+    font-size: 1.1em;
+}
+
+h4 {
+    margin: 0;
+    font-weight: bold;
+}
+
+p {
+    margin: 5px 0;
+    font-size: 0.9em;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* --- 制御要素 --- */
+#controls div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+/* --- エディタ開閉ボタン --- */
+#toggleEditorBtn {
+    width: 100%;
+    padding: 8px 0;
+    background-color: #4a4a4a;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- エディタ本体の開閉 --- */
+#editor-wrapper.hidden {
+    display: none;
+}
+
+/* --- エディタコンテナ --- */
+#editor-controls > div {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 5px;
+    padding: 10px 5px;
+    border: 1px solid #444;
+    width: fit-content;
+    background-color: #383838;
+    max-height: 200px; /* スクロール可能にする */
+    overflow-y: auto;
+}
+
+.row {
+    display: flex;
+    gap: 15px; /* チェックボックス間のスペース */
+    align-items: center;
+}
+
+/* --- ファイル操作エリア --- */
+.file-export-area {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* --- チェックボックスのスタイル --- */
+.checkbox-item input[type="checkbox"] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    
+    width: 20px; 
+    height: 20px;
+    border: 2px solid #999;
+    border-radius: 3px;
+    cursor: pointer;
+    background-color: #1a1a1a;
+    position: relative;
+    vertical-align: middle; 
+}
+
+.checkbox-item input[type="checkbox"]:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.checkbox-item input[type="checkbox"]:checked::after {
+    content: '\2713';
+    display: block;
+    color: white;
+    font-size: 14px;
+    line-height: 18px;
+    text-align: center;
+}
+
+/* --- ボタンと入力フィールド --- */
+input[type="number"], input[type="text"], #rowCountSelector {
+    padding: 5px;
+    background: #444;
+    color: #fff;
+    border: 1px solid #555;
+    border-radius: 3px;
+}
+
+#generateFileBtn, #applyChartBtn {
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    flex-grow: 1;
+}
+
+.output-preview {
+    background-color: #111;
+    color: #00ff00; /* ネオングリーン */
+    padding: 8px;
+    border: 1px solid #444;
+    white-space: pre-wrap;
+    font-size: 12px;
+    max-height: 80px;
+    overflow-y: scroll;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- キーコンフィグ --- */
+.key-config-area {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+
+.key-inputs {
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.key-input {
+    width: 100%;
+    text-align: center;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #444;
+    color: #fff;
+    border: 1px solid #666;
+    border-radius: 5px;
+    padding: 5px 0;
+}
+
+.key-input:focus {
+    background-color: #007bff;
+    border-color: #fff;
+    outline: none;
+}
+
+/* --- 判定表示の強調 --- */
+.accuracy-score {
+    font-size: 1.3em;
+    color: #50ff90;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: #444;
+    margin: 10px 0;
+}

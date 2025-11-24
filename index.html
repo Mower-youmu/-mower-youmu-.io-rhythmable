@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>リズムゲーム & 譜面エディタ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        
+        <div id="settings-panel">
+            
+            <div id="controls" class="panel-section">
+                <h3>🛠️ ゲーム設定</h3>
+                <div>
+                    <label for="speedInput">ノーツ速度:</label>
+                    <input type="number" id="speedInput" min="1" max="10" value="3">
+                    <span id="speedValue">3</span>
+                </div>
+                <div>
+                    <label for="bpmInput">BPM:</label>
+                    <input type="number" id="bpmInput" min="30" max="450" value="120">
+                    <span id="bpmValue">120</span>
+                </div>
+                <div>
+                    <label for="guideSoundCheckbox">ガイド音:</label>
+                    <input type="checkbox" id="guideSoundCheckbox">
+                </div>
+
+                <div class="key-config-area">
+                    <label>キー設定:</label>
+                    <div class="key-inputs">
+                        <input type="text" class="key-input" data-lane="0" value="D" readonly>
+                        <input type="text" class="key-input" data-lane="1" value="F" readonly>
+                        <input type="text" class="key-input" data-lane="2" value="J" readonly>
+                        <input type="text" class="key-input" data-lane="3" value="K" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <button id="toggleEditorBtn" class="panel-section">📝 譜面エディタを表示</button>
+
+            <div id="editor-wrapper" class="hidden">
+                <div id="editor-controls" class="panel-section">
+                    <div>
+                        <label for="rowCountSelector">行数:</label>
+                        <select id="rowCountSelector"></select>
+                    </div>
+                    <div id="container">
+                        </div>
+                    <div class="file-export-area">
+                        <label for="fileNameInput">ファイル名:</label>
+                        <input type="text" id="fileNameInput" value="custom_chart">.b4u
+                        <button id="applyChartBtn" style="background-color: #007bff; margin-right: 5px;">適用</button>
+                        <button id="generateFileBtn">DL</button> 
+                    </div>
+                    <pre id="outputContent" class="output-preview"></pre>
+                </div>
+            </div>
+            
+            <div id="accuracy-display" class="panel-section">
+                <h3>📊 累積精度</h3>
+                <h4 class="accuracy-score">平均ACC: <span id="accuracyAvg">0.00%</span></h4>
+            </div>
+
+            <div id="score-display" class="panel-section">
+                <h3>🎯 判定カウント</h3>
+                <p>PERFECT: <span id="jcCount">0</span></p>
+                <p>BRILLIANT: <span id="jCount">0</span></p>
+                <p>GREAT: <span id="aCount">0</span></p>
+                <p>MISS: <span id="mCount">0</span></p>
+                
+                <hr> 
+                
+                <p class="small-count">FAST: <span id="fastCount">0</span> | LATE: <span id="lateCount">0</span></p>
+            </div>
+
+            <button id="resetBtn" class="panel-section" style="background-color: #d9534f; margin-top: 10px; cursor: pointer; width: 100%; border: none; color: white; padding: 10px; border-radius: 5px; font-weight: bold;">🔄 リセット (R)</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
